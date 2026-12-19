@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+
+# 실행 결과물 (영상 원본, 체크포인트, 대용량 로그는 Git에 넣지 않는다)
+artifacts/
+logs/
+outputs/
+videos/
+wandb/
+*.pt
+*.pth
+*.onnx
+*.mp4
+*.mkv
+
+# 자격 증명, 로컬 설정
+.env
+.env.*
+client_secret*.json
+token*.json
+*.local.yaml
+
+# OS, 편집기
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
