@@ -48,6 +48,18 @@ uv run python ../isaac-sim-lab-tutorial/examples/08_robot_projects/gr00t_parts_e
     --traj_ids 0 1 2 3 4 --plot gr00t_parts.png
 ```
 
+## 영상 (Record)
+
+| 영상 | 책 페이지 | 링크 |
+| --- | --- | --- |
+| Lift: 500반복 / 1,499반복 / 공개 정책 | 08-1 | [YouTube](https://youtu.be/dpETKrGIF7c) |
+| Go2 험지 학습: 500반복 / 1,499반복 | 08-3 | [YouTube](https://youtu.be/CTp6kbbJky0) |
+| Go2 평지 정책을 평지 / 험지에서 | 08-3 | [YouTube](https://youtu.be/Xjo67TSLWQo) |
+| H1 평지 학습: 100반복 / 499반복 | 08-4 | [YouTube](https://youtu.be/wFX3cxLq8dc) |
+
+녹화 명령과 체크포인트는 [manifests/media_index.yaml](../../manifests/media_index.yaml)에, 나란히 붙이는 스크립트는 [media_pipeline/compose_videos.py](../../media_pipeline/compose_videos.py)에 있습니다.
+녹화는 Isaac Sim의 RTX 렌더링(`--extra isaacsim`, `--viz kit`)으로 했고 물리 엔진은 과제 기본값(Newton) 그대로입니다. Newton GL(`--viz newton_gl`)은 카메라가 고정이라 걷는 로봇이 화면 밖으로 나가므로, 보행 과제는 `env.viewer.origin_type=asset_root`로 로봇을 따라가게 했습니다. 녹화 1회 75~85초(RTX 3090, 1280×720).
+
 ## 실제 실행 결과
 
 모두 RTX 3090 24GB, 화면 없음. 평가는 환경 1,024개, 평가 시드 7, 환경마다 첫 에피소드 하나입니다.
