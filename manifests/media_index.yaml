@@ -83,3 +83,16 @@ images:
     code: examples/09_sim_to_real/plot_robustness.py
     data: examples/09_sim_to_real/robustness_results.csv
     note: 환경 1,024개, 평가 시드 7, 학습 시드 42와 1 (dr_none / dr_default / dr_wide, model_999.pt)
+
+  - id: 10-3_bench_scaling
+    page: 10-3
+    image: ch10_3_bench_scaling.png
+    code: examples/10_ai_native/plot_bench.py
+    data: [examples/10_ai_native/bench_3060.csv, examples/10_ai_native/bench_3090.csv]
+    note: Isaac-Velocity-Rough-UnitreeGo2, Newton, 30반복, 시드 42 (두 장비의 CPU가 다름)
+
+  - id: 10-5_swingup_result
+    page: 10-5
+    image: ch10_5_swingup_result.png
+    code: examples/10_ai_native/pipeline.py
+    note: Tutorial-Cartpole-Swingup-V3, 시드 42, model_299.pt, 성공률 0.985. 녹화 영상(60fps)의 0번과 250번 프레임

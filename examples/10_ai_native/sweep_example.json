@@ -1,0 +1,10 @@
+{
+  "name": "swingup_force",
+  "task": "Tutorial-Cartpole-Swingup-V2",
+  "register": "swingup",
+  "max_iterations": 300,
+  "grid": {
+    "env.actions.push.scale": [10.0, 20.0, 50.0]
+  },
+  "seeds": [42, 1, 2]
+}

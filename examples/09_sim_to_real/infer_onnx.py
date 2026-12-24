@@ -13,7 +13,8 @@ import onnxruntime as ort
 
 parser = argparse.ArgumentParser(description="ONNX 정책의 출력 일치와 추론 시간 확인")
 parser.add_argument("--onnx", required=True)
-parser.add_argument("--obs", required=True, help="eval_robustness.py --dump_obs로 저장한 정책 입력")
+parser.add_argument("--obs", default=None, help="eval_robustness.py --dump_obs로 저장한 정책 입력")
+parser.add_argument("--random", type=int, default=0, help="--obs 대신 쓸 무작위 입력 개수 (10-5의 자동 점검용)")
 parser.add_argument("--jit", default=None, help="비교할 TorchScript 정책 (선택)")
 parser.add_argument("--repeat", type=int, default=20000, help="시간 측정 횟수")
 args = parser.parse_args()
@@ -24,7 +25,13 @@ session = ort.InferenceSession(args.onnx, options, providers=["CPUExecutionProvi
 name = session.get_inputs()[0].name
 print(f"[ONNX] 입력 {session.get_inputs()[0].shape}, 출력 {session.get_outputs()[0].shape}")
 
-obs = np.load(args.obs).astype(np.float32)
+if args.obs:
+    obs = np.load(args.obs).astype(np.float32)
+elif args.random:
+    size = session.get_inputs()[0].shape[-1]
+    obs = np.random.default_rng(0).normal(size=(args.random, size)).astype(np.float32)
+else:
+    parser.error("--obs 또는 --random이 필요합니다")
 obs = obs.reshape(-1, obs.shape[-1])  # (스텝, 환경, 관측) → (개수, 관측)
 actions = np.concatenate([session.run(None, {name: row[None]})[0] for row in obs])
 

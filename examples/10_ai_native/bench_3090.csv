@@ -1,0 +1,18 @@
+gpu,cpu,task,physics,num_envs,run,status,total_fps,collection_fps,iter_time_s,gpu_mem_peak_gb,ram_peak_gb,scene_s,first_step_s,isaaclab,git_commit
+NVIDIA GeForce RTX 3090,Intel(R) Core(TM) i7-5820K CPU @ 3.30GHz,Isaac-Cartpole,newton_mjwarp,4096,1,completed,153493,365725,0.427,0.5,2.15,9.3,1.9,3.0.0,e3f7d9f
+NVIDIA GeForce RTX 3090,Intel(R) Core(TM) i7-5820K CPU @ 3.30GHz,Isaac-Cartpole,newton_mjwarp,4096,2,completed,151271,358898,0.433,0.5,2.15,8.6,1.9,3.0.0,e3f7d9f
+NVIDIA GeForce RTX 3090,Intel(R) Core(TM) i7-5820K CPU @ 3.30GHz,Isaac-Cartpole,newton_mjwarp,4096,3,completed,147625,353849,0.444,0.5,2.15,8.7,1.9,3.0.0,e3f7d9f
+NVIDIA GeForce RTX 3090,Intel(R) Core(TM) i7-5820K CPU @ 3.30GHz,Isaac-Velocity-Flat-UnitreeGo2,newton_mjwarp,4096,1,completed,130592,188492,0.753,1.05,2.47,11.9,3.0,3.0.0,e3f7d9f
+NVIDIA GeForce RTX 3090,Intel(R) Core(TM) i7-5820K CPU @ 3.30GHz,Isaac-Velocity-Flat-UnitreeGo2,newton_mjwarp,4096,2,completed,122692,184858,0.801,1.05,2.47,11.9,3.0,3.0.0,e3f7d9f
+NVIDIA GeForce RTX 3090,Intel(R) Core(TM) i7-5820K CPU @ 3.30GHz,Isaac-Velocity-Flat-UnitreeGo2,newton_mjwarp,4096,3,completed,127374,188820,0.772,1.05,2.47,12.1,2.9,3.0.0,e3f7d9f
+NVIDIA GeForce RTX 3090,Intel(R) Core(TM) i7-5820K CPU @ 3.30GHz,Isaac-Velocity-Rough-UnitreeGo2,newton_mjwarp,4096,1,completed,54574,61312,1.801,3.24,2.93,28.0,23.2,3.0.0,e3f7d9f
+NVIDIA GeForce RTX 3090,Intel(R) Core(TM) i7-5820K CPU @ 3.30GHz,Isaac-Velocity-Rough-UnitreeGo2,newton_mjwarp,4096,2,completed,53522,61923,1.837,3.24,2.85,22.5,3.9,3.0.0,e3f7d9f
+NVIDIA GeForce RTX 3090,Intel(R) Core(TM) i7-5820K CPU @ 3.30GHz,Isaac-Velocity-Rough-UnitreeGo2,newton_mjwarp,4096,3,completed,53811,62126,1.827,3.24,2.88,22.7,3.8,3.0.0,e3f7d9f
+NVIDIA GeForce RTX 3090,Intel(R) Core(TM) i7-5820K CPU @ 3.30GHz,Isaac-Velocity-Flat-UnitreeGo2,isaacsim_physx,4096,1,completed,48503,61894,2.027,4.08,6.65,58.4,2.8,3.0.0,e3f7d9f
+NVIDIA GeForce RTX 3090,Intel(R) Core(TM) i7-5820K CPU @ 3.30GHz,Isaac-Velocity-Flat-UnitreeGo2,isaacsim_physx,4096,2,completed,49120,61884,2.001,4.08,6.58,45.6,2.9,3.0.0,e3f7d9f
+NVIDIA GeForce RTX 3090,Intel(R) Core(TM) i7-5820K CPU @ 3.30GHz,Isaac-Velocity-Flat-UnitreeGo2,isaacsim_physx,4096,3,completed,48311,61154,2.035,4.08,6.58,45.8,3.0,3.0.0,e3f7d9f
+NVIDIA GeForce RTX 3090,Intel(R) Core(TM) i7-5820K CPU @ 3.30GHz,Isaac-Velocity-Rough-UnitreeGo2,newton_mjwarp,1024,1,completed,25657,34369,0.958,1.59,2.7,19.4,3.2,3.0.0,e3f7d9f
+NVIDIA GeForce RTX 3090,Intel(R) Core(TM) i7-5820K CPU @ 3.30GHz,Isaac-Velocity-Rough-UnitreeGo2,newton_mjwarp,2048,1,completed,40531,50166,1.213,2.13,2.75,20.2,3.4,3.0.0,e3f7d9f
+NVIDIA GeForce RTX 3090,Intel(R) Core(TM) i7-5820K CPU @ 3.30GHz,Isaac-Velocity-Rough-UnitreeGo2,newton_mjwarp,8192,1,completed,62807,69942,3.13,5.43,3.08,26.8,5.0,3.0.0,e3f7d9f
+NVIDIA GeForce RTX 3090,Intel(R) Core(TM) i7-5820K CPU @ 3.30GHz,Isaac-Velocity-Rough-UnitreeGo2,newton_mjwarp,16384,1,completed,69316,75968,5.673,9.86,3.54,36.0,7.4,3.0.0,e3f7d9f
+NVIDIA GeForce RTX 3090,Intel(R) Core(TM) i7-5820K CPU @ 3.30GHz,Isaac-Velocity-Rough-UnitreeGo2,newton_mjwarp,32768,1,completed,72807,78219,10.802,18.86,4.42,57.3,11.6,3.0.0,e3f7d9f
