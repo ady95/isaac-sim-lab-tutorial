@@ -75,3 +75,11 @@ videos:
       --num_envs 16 --video --video_length 500 --viz kit --checkpoint <체크포인트>
       env.viewer.origin_type=asset_root env.viewer.asset_name=robot env.viewer.env_index=0
       "env.viewer.eye=[3.2,3.2,1.4]" "env.viewer.lookat=[0.0,0.0,-0.2]"
+
+images:
+  - id: 09-2_robustness
+    page: 09-2
+    image: ch09_2_robustness.png
+    code: examples/09_sim_to_real/plot_robustness.py
+    data: examples/09_sim_to_real/robustness_results.csv
+    note: 환경 1,024개, 평가 시드 7, 학습 시드 42와 1 (dr_none / dr_default / dr_wide, model_999.pt)
