@@ -76,6 +76,62 @@ videos:
       env.viewer.origin_type=asset_root env.viewer.asset_name=robot env.viewer.env_index=0
       "env.viewer.eye=[3.2,3.2,1.4]" "env.viewer.lookat=[0.0,0.0,-0.2]"
 
+  - id: 07-5_state_machine_vs_ppo
+    page: 07-5
+    youtube: https://youtu.be/-iU0A98r33E
+    thumbnail: ch07_5_video_thumb.png
+    duration_s: 10
+    layout: hstack
+    clips:
+      - {label: "상태 기계 (규칙)", success_rate: 0.592, task: IsaacContrib-Lift-Cube-Franka-IK-Abs, checkpoint: null, extra_overrides: "--state_machine"}
+      - {label: "강화학습 PPO 1,499반복 (시드 1)", success_rate: 0.000, task: IsaacContrib-Lift-Cube-Franka, checkpoint: "lift_cube_franka/<시각>_lift_s1/model_1499.pt"}
+    record: >-
+      uv run --extra isaacsim --extra video python examples/07_imitation_learning/eval_lift.py
+      --state_machine (또는 --checkpoint <체크포인트>) --num_envs 1 --record_dir <영상 폴더> --viz kit
+      "env.viewer.eye=[1.35,0.95,0.75]" "env.viewer.lookat=[0.4,0.0,0.25]"
+
+  - id: 09-2_go2_slippery
+    page: 09-2
+    youtube: https://youtu.be/WH0rUq5NHBs
+    thumbnail: ch09_2_video_thumb.png
+    duration_s: 10
+    layout: hstack
+    clips:
+      - {label: "무작위화 없이 학습", success_rate: 0.054, checkpoint: "unitree_go2_flat/<시각>_dr_none_s42/model_999.pt"}
+      - {label: "넓은 무작위화로 학습", success_rate: 0.696, checkpoint: "unitree_go2_flat/<시각>_dr_wide_s42/model_999.pt"}
+    record: >-
+      uv run --extra isaacsim --extra video python examples/09_sim_to_real/eval_robustness.py
+      --task Isaac-Velocity-Flat-UnitreeGo2 --num_envs 16 --friction 0.2 --checkpoint <체크포인트>
+      --record_dir <영상 폴더> --viz kit
+      env.viewer.origin_type=asset_root env.viewer.asset_name=robot env.viewer.env_index=0
+      "env.viewer.eye=[2.6,2.6,1.5]" "env.viewer.lookat=[0.0,0.0,0.0]"
+
+  - id: 09-4_joint_order
+    page: 09-4
+    youtube: https://youtu.be/-IchqvoW1Qs
+    thumbnail: ch09_4_video_thumb.png
+    duration_s: 10
+    layout: hstack
+    clips:
+      - {label: "관절 순서를 맞추지 않음", success_rate: 0.000, checkpoint: "unitree_go2_flat/<시각>_dr_default_s42/model_999.pt"}
+      - {label: "관절 순서를 맞춤", success_rate: 0.985, checkpoint: "unitree_go2_flat/<시각>_dr_default_s42/model_999.pt",
+         extra_overrides: "env.scene.robot.joint_ordering=mjwarp env.scene.robot.body_ordering=mjwarp"}
+    record: 09-2_go2_slippery와 같음. --friction 0.8, physics=isaacsim_physx 사용
+
+  - id: 10-2_swingup_reward
+    page: 10-2
+    youtube: https://youtu.be/A3WBKemaobY
+    thumbnail: ch10_2_video_thumb.png
+    duration_s: 10
+    layout: hstack
+    clips:
+      - {label: "V1 처음 보상", success_rate: 0.000, task: Tutorial-Cartpole-Swingup-V1, checkpoint: "tutorial_swingup/<시각>_V1_s42/model_299.pt"}
+      - {label: "V3 두 번 고친 보상", success_rate: 0.985, task: Tutorial-Cartpole-Swingup-V3, checkpoint: "tutorial_swingup/<시각>_swingup_v3_100N_scale100.0_s42/model_299.pt"}
+    record: >-
+      uv run --extra video isaaclab play --rl_library rsl_rl --task <과제> --external_callback swingup.register
+      --num_envs 1 --video --video_length 600 --viz newton_gl
+      "env.viewer.eye=[4.0,0.0,2.9]" "env.viewer.lookat=[0.0,0.0,2.0]" --checkpoint <체크포인트>
+
 images:
   - id: 09-2_robustness
     page: 09-2

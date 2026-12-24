@@ -7,6 +7,9 @@ Isaac Lab 저장소 폴더에서 실행합니다. 한 번에 한 조건을 평�
     # 다른 물리 엔진에서 평가 (Sim-to-Sim). 관절 순서를 학습한 엔진에 맞춥니다
     uv run --extra isaacsim python <이 파일 경로> --task ... --checkpoint ... physics=isaacsim_physx \\
         env.scene.robot.joint_ordering=mjwarp env.scene.robot.body_ordering=mjwarp
+    # 영상 녹화 (평가 대신, 같은 조건. Isaac Sim 필요)
+    uv run --extra isaacsim --extra video python <이 파일 경로> --task ... --checkpoint ... --friction 0.2 \\
+        --num_envs 16 --record_dir <영상 폴더> --viz kit
 
 기준 조건은 마찰 1.0, 몸통 질량 1.0배, 무게중심 이동 없음, 관측 잡음 없음, 지연 없음, 밀기 없음입니다.
 성공률의 정의는 08-3과 같습니다 (과제의 속도 추종 기준 + 20초 동안 넘어지지 않음).
@@ -30,8 +33,12 @@ parser.add_argument("--noise_scale", type=float, default=0.0, help="관측 잡�
 parser.add_argument("--delay_steps", type=int, default=0, help="행동 지연 (제어 스텝, 1스텝 = 20ms)")
 parser.add_argument("--push", type=float, default=0.0, help="5초마다 몸통 수평 속도를 바꾸는 크기 (m/s)")
 parser.add_argument("--dump_obs", default=None, help="정책 입력(.npy)과 관절 정보(.json)를 저장할 경로 (09-3, 09-5용)")
+parser.add_argument("--record_dir", default=None, help="지정하면 평가 대신 같은 조건을 영상으로 녹화할 폴더 (--viz kit 필요)")
+parser.add_argument("--record_steps", type=int, default=500, help="녹화할 제어 스텝 수 (1스텝 = 20ms)")
 add_launcher_args(parser)
 args_cli, hydra_overrides = parser.parse_known_args()
+if args_cli.record_dir:
+    args_cli.enable_cameras = True  # Kit 화면을 영상으로 저장하려면 렌더링 확장이 필요합니다
 
 import numpy as np  # noqa: E402
 import torch  # noqa: E402
@@ -70,6 +77,22 @@ def apply_conditions(cfg):
             if noise is not None:
                 noise.n_min *= args_cli.noise_scale
                 noise.n_max *= args_cli.noise_scale
+
+
+def add_recorder(cfg):
+    """녹화 모드: 화면(visualizer)을 영상으로 저장하도록 환경 설정에 녹화기를 붙입니다."""
+    if args_cli.record_dir:
+        from isaaclab.envs import VideoRecorderCfg
+
+        cfg.video_recorders = [VideoRecorderCfg(output_dir=args_cli.record_dir, video_length=args_cli.record_steps)]
+
+
+def record(step):
+    """평가 없이 record_steps만큼 실행합니다. 영상은 녹화기가 저장합니다."""
+    with torch.inference_mode():
+        for _ in range(args_cli.record_steps + 1):
+            step()
+    print(f"[녹화] {args_cli.record_steps}스텝 저장: {args_cli.record_dir}", flush=True)
 
 
 def evaluate(base, step):
@@ -119,6 +142,7 @@ def main():
 
     env_cfg = parse_env_cfg(args_cli.task, device=args_cli.device, num_envs=args_cli.num_envs, overrides=hydra_overrides)
     apply_conditions(env_cfg)
+    add_recorder(env_cfg)
     agent_cfg = load_cfg_from_registry(args_cli.task, "rsl_rl_cfg_entry_point")
     agent_cfg.device = args_cli.device or agent_cfg.device
     agent_cfg = handle_deprecated_rsl_rl_cfg(agent_cfg, check_rsl_rl_version())
@@ -145,7 +169,10 @@ def main():
             obs, _, dones, extras = env.step(queue.popleft())
             return dones.bool(), extras["time_outs"].bool()
 
-        evaluate(env.unwrapped, step)
+        if args_cli.record_dir:
+            record(step)
+        else:
+            evaluate(env.unwrapped, step)
         if args_cli.dump_obs:
             np.save(args_cli.dump_obs, np.stack(saved))  # (스텝, 환경 8개, 관측)
             meta = {

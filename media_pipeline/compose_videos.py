@@ -26,7 +26,18 @@ JOBS = [
      [("go2flat_on_flat", "평지에서 평가 · 성공률 0.712"), ("go2flat_on_rough", "험지에서 평가 · 성공률 0.129")], None),
     ("08-4_h1_flat_training", "hstack", "08-4 H1 평지 학습: 100반복과 499반복",
      [("h1flat_100", "100반복 · 성공률 0.555"), ("h1flat_499", "499반복 · 성공률 1.000")], None),
+    ("10-2_swingup_reward", "hstack", "10-2 막대 들어 올리기: 보상을 고치기 전과 후 (미는 힘 100N)",
+     [("swing_v1", "V1 처음 보상 · 성공률 0.000"), ("swing_v3", "V3 두 번 고친 보상 · 성공률 0.985")], None),
+    ("09-2_go2_slippery", "hstack", "09-2 미끄러운 바닥(마찰 0.2)에서 걷는 Go2",
+     [("slip_none", "무작위화 없이 학습 · 성공률 0.054"), ("slip_wide", "넓은 무작위화로 학습 · 성공률 0.696")], None),
+    ("09-4_joint_order", "hstack", "09-4 Newton에서 학습한 정책을 PhysX에서 재생하면",
+     [("order_wrong", "관절 순서를 맞추지 않음 · 성공률 0.000"), ("order_fixed", "관절 순서를 맞춤 · 성공률 0.985")], None),
+    ("07-5_state_machine_vs_ppo", "hstack", "07-5 큐브를 집어 목표 위치로 옮기기",
+     [("cube_sm", "상태 기계 (규칙) · 성공률 0.592"), ("cube_ppo", "강화학습 PPO 1,499반복 (시드 1) · 성공률 0.000")], None),
 ]
+
+# 썸네일로 쓸 시각(초). 두 화면의 차이가 보이는 순간을 고른다 (없으면 4초)
+THUMB_AT = {"10-2_swingup_reward": 3.6, "09-2_go2_slippery": 1.0, "07-5_state_machine_vs_ppo": 2.8}
 
 
 def txt(path, s):
@@ -78,7 +89,7 @@ for name, mode, title, clips, crop in JOBS:
     if rc != 0:
         print(f"[실패] {name} rc={rc}")
         continue
-    run(["-ss", "4", "-i", mp4, "-frames:v", "1", os.path.join(OUT, name + "_thumb.png")])
+    run(["-ss", str(THUMB_AT.get(name, 4)), "-i", mp4, "-frames:v", "1", os.path.join(OUT, name + "_thumb.png")])
     dur = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", mp4],
                          capture_output=True, text=True).stdout.strip()
     print(f"[완료] {name}.mp4 ({float(dur):.1f}초)")

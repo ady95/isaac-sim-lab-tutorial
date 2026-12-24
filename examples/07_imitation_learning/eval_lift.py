@@ -6,6 +6,9 @@ Isaac Lab 저장소 폴더에서 실행합니다.
     uv run python <이 파일 경로> --checkpoint <결과 폴더>/model_1499.pt
     # 공식 예제의 상태 기계 (scripts/environments/state_machine/lift_cube_sm.py)
     uv run python <이 파일 경로> --state_machine
+    # 영상 녹화 (평가 대신, Isaac Sim 필요)
+    uv run --extra isaacsim --extra video python <이 파일 경로> --state_machine --num_envs 4 \\
+        --record_dir <영상 폴더> --viz kit
 
 모든 환경에서 첫 에피소드(5초) 하나씩을 끝까지 실행하고 다음을 출력합니다.
 
@@ -33,8 +36,12 @@ parser.add_argument("--seed", type=int, default=7, help="평가용 난수 시드
 parser.add_argument("--success_threshold", type=float, default=0.05, help="목표까지 거리 기준 (m)")
 parser.add_argument("--minimal_height", type=float, default=0.04, help="성공 판정에 쓰는 최소 높이 (m)")
 parser.add_argument("--lift_height", type=float, default=0.10, help="들어 올림 비율에 쓰는 높이 (m)")
+parser.add_argument("--record_dir", default=None, help="지정하면 평가 대신 같은 조건을 영상으로 녹화할 폴더 (--viz kit 필요)")
+parser.add_argument("--record_steps", type=int, default=500, help="녹화할 제어 스텝 수 (1스텝 = 20ms)")
 add_launcher_args(parser)
 args_cli, hydra_overrides = parser.parse_known_args()
+if args_cli.record_dir:
+    args_cli.enable_cameras = True  # Kit 화면을 영상으로 저장하려면 렌더링 확장이 필요합니다
 
 import torch  # noqa: E402
 
@@ -51,6 +58,22 @@ def goal_reached(base):
     pos_w = obj.data.root_pos_w.torch
     near = torch.linalg.norm(goal_w - pos_w, dim=1) < args_cli.success_threshold
     return pos_w[:, 2] > args_cli.lift_height, (pos_w[:, 2] > args_cli.minimal_height) & near
+
+
+def add_recorder(cfg):
+    """녹화 모드: 화면(visualizer)을 영상으로 저장하도록 환경 설정에 녹화기를 붙입니다."""
+    if args_cli.record_dir:
+        from isaaclab.envs import VideoRecorderCfg
+
+        cfg.video_recorders = [VideoRecorderCfg(output_dir=args_cli.record_dir, video_length=args_cli.record_steps)]
+
+
+def record(step):
+    """평가 없이 record_steps만큼 실행합니다. 영상은 녹화기가 저장합니다."""
+    with torch.inference_mode():
+        for _ in range(args_cli.record_steps + 1):
+            step()
+    print(f"[녹화] {args_cli.record_steps}스텝 저장: {args_cli.record_dir}", flush=True)
 
 
 def evaluate(base, step, name):
@@ -98,6 +121,7 @@ def run_rl():
     task = "IsaacContrib-Lift-Cube-Franka"
     env_cfg = parse_env_cfg(task, device=args_cli.device, num_envs=args_cli.num_envs, overrides=hydra_overrides)
     env_cfg.seed = args_cli.seed
+    add_recorder(env_cfg)
     agent_cfg = load_cfg_from_registry(task, "rsl_rl_cfg_entry_point")
     agent_cfg.device = args_cli.device or agent_cfg.device
     agent_cfg = handle_deprecated_rsl_rl_cfg(agent_cfg, check_rsl_rl_version())
@@ -114,7 +138,10 @@ def run_rl():
             state["obs"], _, dones, extras = env.step(policy(state["obs"]))
             return dones.bool(), extras["time_outs"].bool()
 
-        evaluate(env.unwrapped, step, f"{task} " + "/".join(args_cli.checkpoint.rsplit("/", 2)[-2:]))
+        if args_cli.record_dir:
+            record(step)
+        else:
+            evaluate(env.unwrapped, step, f"{task} " + "/".join(args_cli.checkpoint.rsplit("/", 2)[-2:]))
         env.close()
 
 
@@ -128,6 +155,7 @@ def run_state_machine():
     task = "IsaacContrib-Lift-Cube-Franka-IK-Abs"
     env_cfg = parse_env_cfg(task, device=args_cli.device, num_envs=args_cli.num_envs, overrides=hydra_overrides)
     env_cfg.seed = args_cli.seed
+    add_recorder(env_cfg)
     with launch_simulation(env_cfg, args_cli):
         base = instantiate(env_cfg)
         torch.manual_seed(args_cli.seed)
@@ -157,7 +185,10 @@ def run_state_machine():
                 sm.reset_idx(done.nonzero(as_tuple=False).squeeze(-1))
             return done, truncated
 
-        evaluate(base, step, f"{task} 상태 기계")
+        if args_cli.record_dir:
+            record(step)
+        else:
+            evaluate(base, step, f"{task} 상태 기계")
         base.close()
 
 
