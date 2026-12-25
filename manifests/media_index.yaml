@@ -164,3 +164,39 @@ images:
     image: ch02_4_falling_sequence.png
     code: examples/01_isaac_sim_basics/falling_cube.py
     note: 저장된 이미지 3장의 가운데 부분을 나란히 붙임 (시작, 0.45초, 2초)
+
+  - id: 03-1_room
+    page: 03-1
+    image: ch03_1_room.png
+    code: [examples/02_usd_and_physics/usd_scene.py, examples/02_usd_and_physics/render_usd.py]
+    note: 위아래를 잘라 내고 이름표를 추가함
+
+  - id: 03-2_cups
+    page: 03-2
+    image: ch03_2_cups.png
+    code: [examples/02_usd_and_physics/physics_props.py, examples/02_usd_and_physics/render_usd.py]
+    note: outputs/cups.usda를 2초 진행한 뒤 렌더링. 이름표를 추가함
+
+  - id: 03-3_robots
+    page: 03-3
+    image: ch03_3_robots.png
+    code: [examples/02_usd_and_physics/import_robot.py, examples/02_usd_and_physics/render_usd.py]
+    note: 변환한 USD 세 개를 한 장면에 참조해 렌더링(물리 변형 미선택). 이름표를 추가함
+
+  - id: 03-4_damping
+    page: 03-4
+    image: ch03_4_damping.png
+    code: [examples/02_usd_and_physics/joint_drive.py, examples/02_usd_and_physics/plot_damping.py]
+    note: 강성 200, 중력 끔, 목표 5도, 물리 간격 1/240초
+
+  - id: 03-5_sensors
+    page: 03-5
+    image: ch03_5_sensors.png
+    code: [examples/04_sensors/sensors.py, examples/04_sensors/plot_sensors.py]
+    note: 카메라 640x480, 라이다 점은 200개 중 1개
+
+  - id: 03-6_workcell
+    page: 03-6
+    image: ch03_6_workcell.png
+    code: [examples/02_usd_and_physics/workcell/build_workcell.py, examples/02_usd_and_physics/workcell/check_workcell.py]
+    note: 5초 점검 뒤 장면 안의 카메라로 저장
