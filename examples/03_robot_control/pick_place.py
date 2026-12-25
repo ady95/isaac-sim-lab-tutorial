@@ -1,4 +1,4 @@
-"""04-4: 상태 머신으로 큐브 세 개를 상자에 옮기고 성공률과 수행시간을 잽니다.
+"""04-4: 상태 기계로 큐브 세 개를 상자에 옮기고 성공률과 수행시간을 잽니다.
 
 실행 예:
     python pick_place.py                          # 20회(큐브 60개)
@@ -63,7 +63,7 @@ SECONDS = {State.APPROACH: 1.2, State.DESCEND: 0.8, State.GRASP: 0.4, State.LIFT
 
 
 class PickPlace:
-    """큐브 하나를 옮기는 상태 머신. step()을 물리 스텝마다 한 번씩 부른다."""
+    """큐브 하나를 옮기는 상태 기계. step()을 물리 스텝마다 한 번씩 부른다."""
 
     def __init__(self, cube_xyz, cube_yaw: float, place_xy, start_q):
         # 큐브는 90도마다 같은 모양이므로 손을 가장 적게 돌리는 각도를 고른다

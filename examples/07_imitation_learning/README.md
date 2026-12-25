@@ -51,9 +51,9 @@ uv run python $X/show_sdg.py datasets/sdg_train_rand --frame 1 --out sdg_frame1.
 uv run python $X/train_detector.py --train datasets/sdg_train_rand --test datasets/sdg_test_rand --epochs 10
 
 # 07-5 Lift 과제: 강화학습과 상태 기계
-uv run isaaclab train --rl_library rsl_rl --task IsaacContrib-Lift-Cube-Franka --seed 42 --run_name lift_s42
-uv run python $X/eval_lift.py --checkpoint <결과 폴더>/model_1499.pt
-uv run python $X/eval_lift.py --state_machine
+uv run --extra isaacsim isaaclab train --rl_library rsl_rl --task IsaacContrib-Lift-Cube-Franka --seed 42 --run_name lift_s42
+uv run --extra isaacsim python $X/eval_lift.py --checkpoint <결과 폴더>/model_1499.pt
+uv run --extra isaacsim python $X/eval_lift.py --state_machine
 ```
 
 ## 실제 실행 결과

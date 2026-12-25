@@ -26,11 +26,11 @@ export PYTHONPATH=$PWD/$X   # my_amr 패키지용
 # 08-1 사전 학습 정책 평가 (체크포인트는 isaaclab play --checkpoint pretrained 가 내려받음)
 uv run python $X/eval_lift_franka.py --checkpoint <체크포인트 경로> --table_only
 
-# 08-2 장애물 회피 학습과 평가
-uv run isaaclab train --rl_library rsl_rl --task Tutorial-AMR-Avoid \
+# 08-2 장애물 회피 학습과 평가 (PhysX, Isaac Sim 필요)
+uv run --extra isaacsim isaaclab train --rl_library rsl_rl --task Tutorial-AMR-Avoid \
     --external_callback my_amr.register --seed 42 --run_name amr_s42
-uv run python $X/eval_amr.py --checkpoint logs/rsl_rl/tutorial_amr/<결과 폴더>/model_499.pt --plot ppo.png
-uv run python $X/eval_amr.py --planner apf --influence 0.6 --k_rep 0.05 --plot apf.png
+uv run --extra isaacsim python $X/eval_amr.py --checkpoint logs/rsl_rl/tutorial_amr/<결과 폴더>/model_499.pt --plot ppo.png
+uv run --extra isaacsim python $X/eval_amr.py --planner apf --influence 0.6 --k_rep 0.05 --plot apf.png
 
 # 08-3 사족보행: 평지 학습, 평지 정책을 험지에서 평가
 uv run isaaclab train --rl_library rsl_rl --task Isaac-Velocity-Flat-UnitreeGo2 --seed 42 --run_name go2flat_s42
@@ -75,7 +75,7 @@ uv run python ../isaac-sim-lab-tutorial/examples/08_robot_projects/gr00t_parts_e
 | 직접 학습 시드 42, 1,499반복 | 테이블 위 | 0.606 | 0.013 | 5.44초 |
 | 직접 학습 시드 42, 1,499반복 | 기본 분포 | 0.766 | 0.007 | 3.06초 |
 
-학습 1,500반복 2,374초(반복당 1.43초), GPU 메모리 최대 약 5.2GB.
+학습 1,500반복 2,374초(반복당 약 1.6초), GPU 메모리 최대 약 5.2GB.
 
 ### 08-2 `Tutorial-AMR-Avoid` (PhysX, 운동학 이동)
 

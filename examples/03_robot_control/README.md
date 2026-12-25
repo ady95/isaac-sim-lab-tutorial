@@ -10,7 +10,7 @@
 | `reach.py` | 04-2 | 손끝을 목표로 보내고 시뮬레이터 값과 비교 | RTX |
 | `plot_control.py` | 04-1, 04-2 | 응답과 특이점 그래프 | 불필요 |
 | `plan_path.py` | 04-3 | cuMotion으로 기둥을 피하는 경로 계획 | RTX |
-| `pick_place.py` | 04-4 | 상태 머신 Pick & Place와 성공률 측정 | RTX |
+| `pick_place.py` | 04-4 | 상태 기계 Pick & Place와 성공률 측정 | RTX |
 | `summarize.py` | 04-4 | 조건별 성공률 정리 | 불필요 |
 
 ## 필요한 것
