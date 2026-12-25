@@ -200,3 +200,33 @@ images:
     image: ch03_6_workcell.png
     code: [examples/02_usd_and_physics/workcell/build_workcell.py, examples/02_usd_and_physics/workcell/check_workcell.py]
     note: 5초 점검 뒤 장면 안의 카메라로 저장
+
+  - id: 04-1_control
+    page: 04-1
+    image: ch04_1_control.png
+    code: [examples/03_robot_control/joint_control.py, examples/03_robot_control/plot_control.py]
+    note: 물리 간격 1/240초, 팔 관절의 회전자 관성 0.1
+
+  - id: 04-2_singularity
+    page: 04-2
+    image: ch04_2_singularity.png
+    code: [examples/03_robot_control/franka_kinematics.py, examples/03_robot_control/plot_control.py]
+    note: 시뮬레이터 없이 계산한 값
+
+  - id: 04-3_paths
+    page: 04-3
+    image: ch04_3_paths.png
+    code: [examples/03_robot_control/plan_path.py]
+    note: 왼쪽 joint_line.png, 오른쪽 planned.png. 궤적의 절반 시점, 두 장을 잘라 이어 붙임
+
+  - id: 04-4_stages
+    page: 04-4
+    image: ch04_4_stages.png
+    code: [examples/03_robot_control/pick_place.py]
+    note: --photos로 저장한 사진 네 장을 잘라 이어 붙이고 이름표를 추가함
+
+  - id: 04-5_track
+    page: 04-5
+    image: ch04_5_track.png
+    code: [examples/10_ros2/sim_bridge.py, examples/10_ros2/follow_ball.py, examples/10_ros2/plot_track.py]
+    note: 두 실행 모두 follow_ball.py를 시작 5초 뒤에 종료
