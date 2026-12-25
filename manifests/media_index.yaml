@@ -152,3 +152,15 @@ images:
     image: ch10_5_swingup_result.png
     code: examples/10_ai_native/pipeline.py
     note: Tutorial-Cartpole-Swingup-V3, 시드 42, model_299.pt, 성공률 0.985. 녹화 영상(60fps)의 0번과 250번 프레임
+
+  - id: 02-3_gui
+    page: 02-3
+    image: [ch02_3_gui_layout.png, ch02_3_add_physics.png, ch02_3_cube_fall.png, ch02_3_tower.png]
+    code: 책 02-3의 메뉴 순서와 상자 쌓기 코드
+    note: Isaac Sim 6.2.0 전체 앱(RTX 3090, Windows 11, 1920x1080) 화면. 번호와 강조 테두리는 추가한 것
+
+  - id: 02-4_falling_sequence
+    page: 02-4
+    image: ch02_4_falling_sequence.png
+    code: examples/01_isaac_sim_basics/falling_cube.py
+    note: 저장된 이미지 3장의 가운데 부분을 나란히 붙임 (시작, 0.45초, 2초)
