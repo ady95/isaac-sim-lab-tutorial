@@ -2,7 +2,17 @@
 
 위키독스 책 「Isaac Sim·Isaac Lab 따라하기」의 실습 코드 저장소입니다.
 
-- 책: [https://wikidocs.net/book/22527](https://wikidocs.net/book/22527)
+## 책 소개
+
+<a href="https://wikidocs.net/book/22527"><img src="cover/book-cover.png" alt="「Isaac Sim·Isaac Lab 따라하기」 책 표지" width="300"></a>
+
+Isaac Sim 6와 Isaac Lab 3로 로봇 시뮬레이션과 Physical AI 개발을 따라 해 보는 실습서입니다.
+
+**책 구매**
+
+- YES24: 준비중
+- 교보문고: 준비중
+- 위키독스: [https://wikidocs.net/book/22527](https://wikidocs.net/book/22527)
 
 ## 기준 버전
 
