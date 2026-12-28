@@ -8,10 +8,10 @@
 
 ## 실행 방법
 
-Isaac Lab 저장소(v3.0.0)와 이 저장소를 같은 상위 폴더에 받은 뒤, Isaac Lab 폴더에서 실행합니다.
+Isaac Lab 저장소(v3.0.0)와 이 저장소를 같은 상위 폴더에 받은 뒤, Isaac Lab 폴더에서 실행합니다. 꺾쇠(`<`, `>`)로 묶은 부분은 꺾쇠까지 지우고 자신의 값으로 바꿉니다.
 
 ```bash
-cd IsaacLab
+cd ~/isaac/IsaacLab   # 다른 곳에 받았다면 그 경로로
 
 # 학습 (Train)
 uv run isaaclab train --rl_library rsl_rl --task Isaac-Cartpole --seed 42 --run_name base_s42

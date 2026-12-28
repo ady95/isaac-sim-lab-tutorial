@@ -1,6 +1,7 @@
 # 책 페이지의 영상·이미지와 그것을 만든 코드·체크포인트의 관계
 # 영상 원본과 체크포인트는 저장소에 넣지 않는다. 재녹화는 아래 record 명령으로 한다.
-# 공통: Isaac Lab v3.0.0, RTX 3090, 학습 시드 42, 물리 엔진은 과제 기본값(Newton MuJoCo Warp)
+# 공통: Isaac Lab v3.0.0, RTX 3090, 학습 시드 42, 물리 엔진은 과제 기본값
+# (대부분 Newton MuJoCo Warp. 07-5는 과제 기본값이 PhysX, 09-4는 옵션으로 PhysX 지정)
 # 합성: media_pipeline/compose_videos.py (FFmpeg, 한글 라벨은 Noto Sans CJK)
 
 videos:

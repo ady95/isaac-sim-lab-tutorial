@@ -23,7 +23,7 @@
 Isaac Lab 저장소와 이 저장소를 같은 상위 폴더에 받은 뒤, Isaac Lab 폴더에서 실행합니다.
 
 ```bash
-cd IsaacLab
+cd ~/isaac/IsaacLab   # 다른 곳에 받았다면 그 경로로
 X=../isaac-sim-lab-tutorial/examples/10_ai_native
 export PYTHONPATH=$PWD/$X
 
