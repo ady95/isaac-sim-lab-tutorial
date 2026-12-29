@@ -26,6 +26,8 @@ ROS 2 연동은 터미널 두 개를 씁니다.
 
 ```bash
 # 터미널 1: 시뮬레이터 (ROS 2를 source하지 않은 터미널)
+source ~/isaac/isaacsim/env_isaacsim/bin/activate
+export OMNI_KIT_ACCEPT_EULA=YES   # 약관을 읽고 동의하는 경우
 export ROS_DISTRO=jazzy RMW_IMPLEMENTATION=rmw_fastrtps_cpp
 export LD_LIBRARY_PATH=$(python -c "import isaacsim, pathlib; print(pathlib.Path(isaacsim.__file__).parent / 'exts/isaacsim.ros2.core/jazzy/lib')")
 export ROS_DOMAIN_ID=77 ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST
