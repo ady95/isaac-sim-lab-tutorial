@@ -22,6 +22,7 @@ Isaac Lab 저장소와 이 저장소를 같은 상위 폴더에 받은 뒤, Isaa
 
 ```bash
 cd ~/isaac/IsaacLab   # 다른 곳에 받았다면 그 경로로
+export OMNI_KIT_ACCEPT_EULA=YES   # Isaac Sim 약관을 읽고 동의하는 경우
 X=../isaac-sim-lab-tutorial/examples/07_imitation_learning
 U="uv run --extra isaacsim --extra mimic"
 
